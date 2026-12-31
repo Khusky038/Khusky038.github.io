@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khusky038 的 NIKKE 個人網站：單人突擊紀錄與技能材料累積預測。">
+  <title>NIKKE 小天地 | Khusky038</title>
+  <style>
+    :root {
+      --white:#f4f8ff;
+      --muted:#c7d8f5;
+      --pink:#ffc3e9;
+      --cyan:#9fe9ff;
+      --panel:rgba(8,19,49,.83);
+      --line:rgba(210,232,255,.22);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#0b1943; color:var(--white); font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif; line-height:1.7; }
+    body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:url("background.webp") 57% center/cover no-repeat; }
+    body::after { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:linear-gradient(180deg,rgba(5,13,40,.10) 0%,rgba(6,17,43,.14) 28%,rgba(4,10,28,.76) 79%,rgba(4,10,28,.93) 100%); }
+    body > header, body > main, body > footer { position:relative; z-index:1; }
+    .wrap { width:min(calc(100% - 36px),930px); margin:0 auto; }
+    a { color:inherit; }
+    a:hover { color:var(--cyan); }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:22px 0; }
+    .brand { text-decoration:none; font-weight:850; letter-spacing:.14em; font-size:14px; text-shadow:0 2px 12px #03112b; }
+    .brand span { color:var(--pink); }
+    .math { border:1px solid rgba(255,255,255,.32); border-radius:99px; background:rgba(4,17,42,.52); padding:6px 13px; text-decoration:none; font-size:13px; backdrop-filter:blur(6px); }
+    .hero { min-height:clamp(350px,58vh,530px); display:flex; flex-direction:column; justify-content:flex-end; padding:22px 0 45px; }
+    .kicker { color:#e2eeff; letter-spacing:.18em; font-weight:800; font-size:12px; text-shadow:0 2px 12px #08102c; }
+    h1 { font-size:clamp(43px,8vw,80px); letter-spacing:.03em; line-height:1.1; margin:10px 0 8px; text-shadow:0 4px 28px rgba(3,12,35,.88); }
+    .hero p { margin:0; color:#ebf5ff; font-size:16px; text-shadow:0 2px 12px rgba(0,0,0,.85); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+    .action { display:flex; gap:12px; align-items:center; text-decoration:none; border-radius:15px; border:1px solid rgba(224,244,255,.38); background:rgba(6,22,56,.74); padding:12px 18px; font-weight:800; font-size:15px; backdrop-filter:blur(9px); transition:background .16s,transform .16s; }
+    .action:hover { background:rgba(20,48,90,.9); transform:translateY(-2px); color:#fff; }
+    .action .emoji { font-size:22px; }
+    .action small { display:block; font-size:11px; letter-spacing:.04em; color:var(--muted); font-weight:500; }
+    .panel { background:var(--panel); border:1px solid var(--line); box-shadow:0 12px 44px rgba(0,0,0,.2); border-radius:21px; padding:29px; margin:0 0 18px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .section-title { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+    h2 { font-size:25px; margin:0; }
+    .count { font-size:13px; color:var(--muted); }
+    .lead { margin:6px 0 16px; color:var(--muted); font-size:14px; }
+    .raid-entry { border-top:1px solid var(--line); padding:22px 0; }
+    .raid-entry:first-of-type { border-top:0; }
+    .raid-meta { font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:13px; }
+    .raid-entry h3 { margin:8px 0 7px; font-size:21px; }
+    .raid-entry p { margin:8px 0; }
+    .raid-entry ol { margin:11px 0; padding-left:24px; }
+    .raid-entry li { margin:4px 0; }
+    .raid-entry img { display:block; max-width:100%; height:auto; border-radius:11px; margin-top:15px; }
+    .empty { text-align:center; padding:35px 15px 24px; border-top:1px solid var(--line); }
+    .empty .star { font-size:38px; color:var(--cyan); }
+    .empty h3 { margin:5px 0 6px; font-size:20px; }
+    .empty p { margin:0; color:var(--muted); font-size:14px; }
+    .tool-link { display:flex; justify-content:space-between; align-items:center; gap:15px; text-decoration:none; border:1px solid rgba(160,237,255,.4); background:rgba(10,35,72,.6); padding:17px 19px; border-radius:14px; }
+    .tool-link:hover { background:rgba(19,50,86,.84); color:var(--white); }
+    .tool-link strong { display:block; font-size:18px; }
+    .tool-link span { display:block; color:var(--muted); font-size:13px; }
+    .arrow { font-size:25px; color:var(--cyan) !important; }
+    footer { padding:8px 0 31px; color:var(--muted); text-align:center; font-size:12px; }
+    [hidden] { display:none !important; }
+    @media(max-width:600px) {
+      .top { padding:15px 0; } .hero { min-height:clamp(350px,53vh,480px); padding-bottom:30px; }
+      .panel { padding:23px 18px; } .action { width:100%; } .wrap { width:min(calc(100% - 28px),930px); }
+      body::before { background-position:65% center; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .action { transition:none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./">NIKKE <span>✦</span> MY CORNER</a>
+    <a class="math" href="../">← 我的數學網站</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">COMMANDER'S PLAYGROUND</div>
+      <h1>我的妮姬小天地</h1>
+      <p>單突紀錄、技能素材存量預測。就這兩件事！</p>
+      <div class="actions">
+        <a class="action" href="#solo-raid"><span class="emoji">⚔️</span><span>單人突擊<small>我的單突紀錄</small></span></a>
+        <a class="action" href="skill-forecast.html"><span class="emoji">📚</span><span>技能資源計算機<small>現在到指定日期能存幾本</small></span></a>
+      </div>
+    </section>
+
+    <section class="panel" id="solo-raid" aria-labelledby="raid-title">
+      <div class="section-title"><h2 id="raid-title">⚔️ 單人突擊紀錄</h2><span class="count" id="raid-count">0 篇</span></div>
+      <p class="lead">放每期 Boss、五隊傷害、排名、截圖和心得。</p>
+      <div id="raid-posts">
+        <!--
+        【新增單突紀錄的方法】
+        1. 複製下面整個 <article>...</article> 範本。
+        2. 貼在這段註解的下方（也就是範本註解結束之後、結束標籤之前）。
+        3. 替換日期、Boss、五隊傷害與心得，再 Commit changes。
+        4. 截圖可先上傳到 nikke-journal-bg/images/，再修改 img 的路徑。
+        注意：目前這個範本在註解內，不會顯示在公開網頁上，也不代表真實戰績。
+
+        <article class="raid-entry">
+          <div class="raid-meta"><time datetime="YYYY-MM-DD">YYYY.MM.DD</time><span>單人突擊 / Boss 名稱</span></div>
+          <h3>本期單人突擊標題</h3>
+          <p><strong>總傷害：</strong>填入實際數值　<strong>排名：</strong>填入實際排名</p>
+          <ol>
+            <li>第一隊：實際傷害</li>
+            <li>第二隊：實際傷害</li>
+            <li>第三隊：實際傷害</li>
+            <li>第四隊：實際傷害</li>
+            <li>第五隊：實際傷害</li>
+          </ol>
+          <p>心得：在這裡記錄打法、配隊或養成心得。</p>
+          有截圖可加入 img 標籤，例如 <img src="images/raid-example.png" alt="本期單人突擊截圖">
+        </article>
+        -->
+        <!-- 範本結束 -->
+      </div>
+      <div class="empty" id="raid-empty">
+        <div class="star">✧</div>
+        <h3>單突紀錄準備中</h3>
+        <p>目前尚未發布紀錄，之後會在這裡陸續更新。</p>
+      </div>
+    </section>
+
+    <section class="panel" id="calculator" aria-labelledby="calc-title">
+      <h2 id="calc-title">📚 技能資源計算機</h2>
+      <p class="lead">輸入目前六種手冊庫存、同步器等級和目標日期，估算到時候能存多少。超頻固定以 25 階計算。</p>
+      <a class="tool-link" href="skill-forecast.html"><div><strong>開啟技能材料累積預測</strong><span>每日模擬室 + 超頻 25 階 + 同步器 300 / 500 加成</span></div><span class="arrow" aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap">非官方 NIKKE 個人粉絲網站 · <a href="../">返回數學首頁</a></footer>
+  <script>
+    const entries = document.querySelectorAll('#raid-posts .raid-entry');
+    document.querySelector('#raid-count').textContent = `${entries.length} 篇`;
+    document.querySelector('#raid-empty').hidden = entries.length > 0;
+  </script>
+</body>
+</html>
