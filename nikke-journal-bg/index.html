@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khusky038 的 NIKKE 遊玩日誌，記錄抽卡、單人突擊、角色養成與日常。">
+  <title>妮姬日誌 | Khusky038</title>
+  <style>
+    /* 網站配色：想改顏色只需要改這裡。 */
+    :root {
+      --text:#f0f6ff;
+      --muted:#bed1e9;
+      --pink:#ffb0dd;
+      --blue:#8de6ff;
+      --glass:rgba(6,17,40,.78);
+      --border:rgba(194,226,255,.22);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--text); background:#0a1431; font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; line-height:1.8; }
+    /* 你提供的妮姬圖片：和 index.html 放在同一資料夾。 */
+    body::before { content:""; position:fixed; z-index:0; pointer-events:none; inset:0; background:url("background.webp") 57% center / cover no-repeat; }
+    body::after { content:""; position:fixed; z-index:0; pointer-events:none; inset:0; background:linear-gradient(180deg,rgba(4,10,27,.10) 0%,rgba(6,12,31,.19) 33%,rgba(4,10,26,.75) 78%,rgba(4,10,26,.86) 100%); }
+    body > header, body > main, body > footer { position:relative; z-index:1; }
+    a { color:inherit; }
+    a:hover { color:var(--blue); }
+    button,input { font:inherit; }
+    .wrap { width:min(100% - 40px, 960px); margin:auto; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:19px 0; }
+    .brand { text-decoration:none; font-weight:900; letter-spacing:.15em; font-size:14px; text-shadow:0 2px 12px #050e29; }
+    .brand span { color:var(--pink); }
+    .back { text-decoration:none; font-size:13px; color:#edf5ff; background:rgba(5,19,42,.48); border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:6px 13px; backdrop-filter:blur(7px); }
+    .hero { min-height:clamp(360px,58vh,570px); display:flex; flex-direction:column; justify-content:flex-end; padding:26px 0 52px; }
+    .label { width:max-content; max-width:100%; border:1px solid rgba(218,238,255,.35); padding:3px 13px; border-radius:999px; font-size:12px; letter-spacing:.14em; background:rgba(6,19,46,.38); backdrop-filter:blur(7px); }
+    h1 { font-size:clamp(2.65rem,7vw,5.1rem); line-height:1.15; letter-spacing:.03em; margin:13px 0 10px; text-shadow:0 4px 24px rgba(2,10,30,.75); }
+    .hero p { font-size:clamp(15px,2vw,18px); margin:0; color:#f1f8ff; text-shadow:0 2px 14px #05132c; }
+    .hero-links { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+    .hero-links a { text-decoration:none; border-radius:999px; padding:7px 15px; font-weight:700; font-size:13px; background:rgba(9,30,64,.66); border:1px solid rgba(255,255,255,.27); backdrop-filter:blur(8px); }
+    .content { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:20px; align-items:start; padding-bottom:55px; }
+    .glass { background:var(--glass); border:1px solid var(--border); box-shadow:0 14px 45px rgba(0,0,0,.20); border-radius:19px; backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); }
+    .journal { padding:29px; }
+    .heading { display:flex; justify-content:space-between; align-items:center; gap:14px; }
+    h2 { font-size:23px; margin:0; letter-spacing:.02em; }
+    .count { color:var(--muted); font-size:13px; white-space:nowrap; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+    .filter { color:var(--muted); background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:999px; padding:5px 13px; font-size:13px; cursor:pointer; }
+    .filter:hover,.filter[aria-pressed="true"] { color:#0e2344; background:var(--blue); border-color:var(--blue); }
+    .search { display:block; width:100%; color:white; border:1px solid var(--border); background:rgba(4,12,32,.42); border-radius:10px; padding:9px 13px; outline:none; margin:0 0 22px; }
+    .search::placeholder { color:#a5b9ce; }
+    .search:focus { border-color:var(--blue); }
+    .entry { padding:21px 0; border-top:1px solid var(--border); }
+    .entry:first-child { border-top:0; }
+    .meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+    .tag { color:#160c23; background:var(--pink); border-radius:5px; padding:1px 8px; font-weight:700; }
+    .entry h3 { font-size:20px; margin:7px 0; }
+    .entry p { margin:7px 0; }
+    .entry img { max-width:100%; border-radius:10px; margin-top:14px; }
+    .empty { padding:32px 15px 26px; text-align:center; border-top:1px solid var(--border); color:var(--muted); }
+    .empty .star { font-size:32px; color:var(--blue); }
+    .empty h3 { color:var(--text); margin:8px 0 0; }
+    .empty p { margin:4px 0 0; font-size:14px; }
+    .side { padding:26px 23px; }
+    .side h2 { font-size:17px; }
+    .side p { color:var(--muted); font-size:14px; margin:10px 0 23px; }
+    .side h3 { font-size:13px; color:var(--blue); letter-spacing:.08em; margin:18px 0 9px; }
+    .side ul { padding-left:20px; margin:0; color:var(--muted); font-size:14px; }
+    footer { color:#bfd2e7; padding:0 0 30px; font-size:12px; text-align:center; text-shadow:0 1px 6px #001; }
+    [hidden] { display:none !important; }
+    @media(max-width:760px) {
+      .content { grid-template-columns:1fr; }
+      .hero { min-height:clamp(350px,53vh,540px); }
+      .journal { padding:23px 19px; }
+      .side { padding:22px; }
+    }
+    @media(max-width:470px) {
+      .wrap { width:min(100% - 28px,960px); }
+      .top { padding:14px 0; }
+      .back { font-size:12px; padding:5px 10px; }
+      .hero { padding-bottom:35px; }
+      body::before { background-position:64% center; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./">NIKKE <span>✦</span> MY LOG</a>
+    <a class="back" href="../">← 回到我的數學網站</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="label">COMMANDER'S LITTLE CORNER</div>
+      <h1>我的妮姬日誌</h1>
+      <p>抽卡、養成、單突，還有那些忍不住想記下來的小事 ✦</p>
+      <div class="hero-links">
+        <a href="#diary">看看日誌 ↓</a>
+        <a href="#about">關於這裡 ♡</a>
+      </div>
+    </section>
+
+    <div class="content">
+      <section class="glass journal" id="diary">
+        <div class="heading"><h2>📖 日誌</h2><span class="count" id="entry-count">0 篇</span></div>
+        <div class="filters" aria-label="日誌分類">
+          <button class="filter" data-filter="全部" aria-pressed="true">全部</button>
+          <button class="filter" data-filter="日常" aria-pressed="false">日常</button>
+          <button class="filter" data-filter="單突" aria-pressed="false">單突</button>
+          <button class="filter" data-filter="養成" aria-pressed="false">養成</button>
+          <button class="filter" data-filter="抽卡" aria-pressed="false">抽卡</button>
+          <button class="filter" data-filter="活動" aria-pressed="false">活動</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="搜尋以前寫的日誌…" aria-label="搜尋日誌">
+
+        <div id="entries">
+          <!-- 在這裡增加日誌！複製下面的範本，移到註解外面就會公開顯示。
+
+          <article class="entry" data-category="日常">
+            <div class="meta"><time datetime="2026-12-31">2026.12.31</time><span class="tag">日常</span></div>
+            <h3>今天的標題</h3>
+            <p>今天發生了什麼？寫在這裡。</p>
+          </article>
+
+          分類可用：日常、單突、養成、抽卡、活動。
+          如果要放圖：把檔案上傳到 nikke/images/，再加 <img src="images/example.jpg" alt="遊戲截圖">。
+          記得按 GitHub 的 Commit changes 儲存。
+          -->
+        </div>
+
+        <div class="empty" id="empty">
+          <div class="star">✧</div>
+          <h3>這裡還沒有日誌</h3>
+          <p>第一篇就從今天開始吧！</p>
+        </div>
+      </section>
+
+      <aside class="glass side" id="about">
+        <h2>🌙 這是什麼地方？</h2>
+        <p>就是一個記錄我玩《勝利女神：妮姬》的小角落。想寫什麼就寫什麼，沒有一定的格式。</p>
+        <h3>可能會出現的東西</h3>
+        <ul><li>單人突擊的五隊實驗</li><li>角色養成與裝備紀錄</li><li>抽卡流水帳與碎碎念</li><li>活動截圖和遊戲日常</li></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="wrap">Unofficial NIKKE fan journal · <a href="../">回到個人網站</a></footer>
+
+  <script>
+    // 分類與搜尋功能：平常不用改這段。
+    const posts = Array.from(document.querySelectorAll('#entries .entry'));
+    const buttons = Array.from(document.querySelectorAll('.filter'));
+    const search = document.querySelector('#search');
+    const count = document.querySelector('#entry-count');
+    const empty = document.querySelector('#empty');
+    let category = '全部';
+    function refresh() {
+      const term = search.value.trim().toLocaleLowerCase();
+      let shown = 0;
+      posts.forEach(post => {
+        const visible = (category === '全部' || post.dataset.category === category)
+          && post.textContent.toLocaleLowerCase().includes(term);
+        post.hidden = !visible;
+        if (visible) shown++;
+      });
+      count.textContent = `${shown} / ${posts.length} 篇`;
+      empty.hidden = shown > 0;
+      empty.querySelector('h3').textContent = posts.length ? '找不到這類日誌' : '這裡還沒有日誌';
+      empty.querySelector('p').textContent = posts.length ? '換個分類或搜尋關鍵字看看。' : '第一篇就從今天開始吧！';
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      category = button.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed',String(button === b)));
+      refresh();
+    }));
+    search.addEventListener('input',refresh);
+    refresh();
+  </script>
+</body>
+</html>
