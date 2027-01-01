@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我的 NIKKE 主線攻略：逐關記錄通關隊伍、戰力與打法心得。">
+  <title>NIKKE｜主線攻略</title>
+  <style>
+    :root {--ink:#f5f8ff;--muted:#c5d8ed;--line:rgba(209,226,255,.2);--glass:rgba(8,21,52,.8);--ice:#94e5ff;--pink:#ffbfd9}
+    * {box-sizing:border-box}
+    body {margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:#111a3c;line-height:1.7}
+    body::before {content:"";position:fixed;inset:0;z-index:-2;background:url("background.webp") center 32% / cover no-repeat}
+    body::after {content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(4,13,36,.83),rgba(8,20,46,.48) 62%,rgba(18,12,57,.38))}
+    .wrap {max-width:960px;margin:0 auto;padding:38px 24px 84px}
+    .top {display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .brand {display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-weight:850;letter-spacing:.06em;font-size:18px}
+    .brand-mark {display:grid;place-items:center;width:40px;height:40px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.25);border-radius:12px}
+    .back {font-size:13px;color:var(--muted);text-decoration:none}
+    .back:hover,.nav a:hover{text-decoration:underline}
+    .hero {padding:92px 0 38px;max-width:730px}
+    .eyebrow {text-transform:uppercase;font-size:12px;letter-spacing:.22em;color:var(--ice);font-weight:800;margin:0 0 13px}
+    h1 {font-size:clamp(37px,6vw,64px);line-height:1.13;letter-spacing:-.035em;margin:0 0 18px;font-weight:900;text-shadow:0 2px 30px rgba(2,8,29,.4)}
+    .intro {font-size:17px;color:#e4eefa;max-width:620px;margin:0}
+    .nav {display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 42px}
+    .nav a {text-decoration:none;padding:11px 18px;border-radius:30px;border:1px solid rgba(240,248,255,.34);color:white;font-weight:700;font-size:14px;background:rgba(12,35,72,.42);backdrop-filter:blur(10px)}
+    .nav a.active {background:#ecf8ff;color:#0d2752;border-color:#ecf8ff}
+    .section {border:1px solid var(--line);background:var(--glass);border-radius:22px;padding:28px 30px;box-shadow:0 20px 56px rgba(1,8,31,.2);backdrop-filter:blur(16px)}
+    h2 {font-size:24px;line-height:1.4;margin:0 0 3px}
+    .subtitle {font-size:14px;color:var(--muted);margin:0 0 24px}
+    .empty {border:1px dashed rgba(191,216,250,.36);border-radius:15px;text-align:center;padding:42px 20px;color:var(--muted);background:rgba(18,40,84,.26)}
+    .empty .emoji {font-size:34px;margin-bottom:10px}
+    .record {padding:23px 0;border-top:1px solid var(--line)}
+    .record:first-child {border-top:0;padding-top:0}
+    .date {color:var(--ice);font-size:12px;letter-spacing:.09em;font-weight:700}
+    .record h3 {margin:5px 0 9px;font-size:22px}
+    .pill {display:inline-block;padding:3px 11px;margin:0 6px 8px 0;background:rgba(138,219,254,.15);border-radius:30px;color:#d5f4ff;font-size:13px}
+    .details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+    .stat {background:rgba(12,39,74,.52);padding:13px 15px;border:1px solid var(--line);border-radius:13px}
+    .stat small {display:block;color:var(--muted);font-size:12px}.stat strong {font-size:19px;overflow-wrap:anywhere}
+    .note {white-space:pre-line;color:#dce7f8;font-size:15px}
+    .record img {width:100%;max-height:520px;object-fit:contain;border-radius:12px;margin-top:12px;background:rgba(0,0,0,.28)}
+    footer {text-align:center;margin-top:34px;color:#c9d6e9;font-size:13px}
+    @media (max-width:620px) {.wrap{padding:22px 15px 60px}.hero{padding-top:70px}.section{padding:22px 18px}.details{grid-template-columns:1fr}.top{align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><span class="brand-mark">⚡</span> NIKKE LOG</a>
+    <a class="back" href="../">↗ 回到數學個人網站</a>
+  </header>
+  <section class="hero">
+    <p class="eyebrow">GODDESS OF VICTORY : NIKKE</p>
+    <h1>我的主線攻略 🗺️</h1>
+    <p class="intro">和單突心得一樣，記錄我實際打過的主線關卡：配隊、戰力、操作重點與通關心得。</p>
+  </section>
+  <nav class="nav" aria-label="網站功能">
+    <a href="./">⚔️ 單人突擊</a>
+    <a class="active" href="campaign.html">🗺️ 主線攻略</a>
+    <a href="skill-forecast.html">🧮 技能材料計算機</a>
+  </nav>
+  <main class="section">
+    <h2>🗺️ 主線通關心得</h2>
+    <p class="subtitle">章節與關卡 · 通關隊伍 · 戰力 · 操作技巧 · 心得截圖</p>
+    <div id="records"></div>
+  </main>
+  <footer>Fan-made personal journal · NIKKE is a trademark of its respective owners.</footer>
+</div>
+<script>
+/* ================================================================
+   要新增一篇主線攻略，只改 CAMPAIGN_RECORDS 清單即可。
+   下面是一篇「格式範例」，不是實際的遊玩紀錄。
+
+   const CAMPAIGN_RECORDS = [
+     {
+       date: "2027-01-01",
+       chapter: "第 50 章",
+       stage: "50-1",
+       mode: "普通",        // 也可以填「困難」
+       title: "關卡名稱 / 敵人名稱",
+       team: "角色 A、角色 B、角色 C、角色 D、角色 E",
+       power: "",           // 戰力可填，例如 "123,456"
+       notes: "操作技巧、卡關原因、通關心得",
+       image: ""           // 例如 "campaign-images/50-1.png"
+     }
+   ];
+
+   每篇文章以逗號分隔；新文章可以放前面。
+   沒有確認的數字請留空，不要填猜測值。
+================================================================ */
+const CAMPAIGN_RECORDS = [];
+
+function el(name, cls, content) {
+  const e=document.createElement(name);
+  if (cls) e.className=cls;
+  if (content!==undefined && content!==null) e.textContent=String(content);
+  return e;
+}
+function renderCampaign(){
+  const host=document.getElementById('records'); host.replaceChildren();
+  if (!CAMPAIGN_RECORDS.length){
+    const empty=el('div','empty');
+    empty.append(el('div','emoji','🗺️'),el('div',null,'尚未發布主線攻略。'),el('div',null,'之後可以逐關補上通關隊伍與心得。'));
+    host.append(empty);return;
+  }
+  for(const r of CAMPAIGN_RECORDS){
+    const item=el('article','record');
+    if(r.date)item.append(el('div','date',r.date));
+    const name=[r.chapter,r.stage].filter(Boolean).join(' · ');
+    item.append(el('h3',null,name||r.title||'主線攻略'));
+    for(const tag of [r.mode,r.title]) if(tag)item.append(el('span','pill',tag));
+    const stats=el('div','details');
+    for(const [label,value] of [['通關隊伍',r.team],['通關戰力',r.power]]){
+      if(value){ const stat=el('div','stat');stat.append(el('small',null,label),el('strong',null,value));stats.append(stat); }
+    }
+    if(stats.children.length)item.append(stats);
+    if(r.notes)item.append(el('p','note',r.notes));
+    if(r.image){const img=el('img');img.src=r.image;img.loading='lazy';img.alt=(name||'主線')+' 通關截圖';item.append(img);}
+    host.append(item);
+  }
+}
+renderCampaign();
+</script>
+</body>
+</html>

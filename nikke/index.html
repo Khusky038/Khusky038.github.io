@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我的勝利女神 NIKKE 單人突擊紀錄與技能材料計算機。">
+  <meta name="description" content="我的 NIKKE 單人突擊心得、主線攻略與技能材料累積計算機。">
   <title>NIKKE｜單突紀錄</title>
   <style>
     :root {--ink:#f5f8ff;--muted:#c5d8ed;--line:rgba(209,226,255,.2);--glass:rgba(8,21,52,.8);--ice:#94e5ff;--pink:#ffbfd9}
@@ -54,10 +54,11 @@
   <section class="hero">
     <p class="eyebrow">GODDESS OF VICTORY : NIKKE</p>
     <h1>我的妮姬紀錄 🎮</h1>
-    <p class="intro">這裡主要放每一期單人突擊的五隊傷害與心得，順便提供技能材料累積試算。就當作我的 NIKKE 小角落。</p>
+    <p class="intro">記錄單人突擊與主線關卡的心得，另外也有技能材料累積計算機。這裡就是我的 NIKKE 小角落。</p>
   </section>
   <nav class="nav" aria-label="網站功能">
     <a class="active" href="./">⚔️ 單人突擊</a>
+    <a href="campaign.html">🗺️ 主線攻略</a>
     <a href="skill-forecast.html">🧮 技能材料計算機</a>
   </nav>
   <main class="section">
@@ -70,7 +71,8 @@
 <script>
 /* ================================================================
    你未來只要改這個 RAID_RECORDS 清單，就能發布單人突擊。
-   現在 [] 代表「沒有戰績」，不會出現任何虛構資料。
+   下方已登記你回報的上次單突名次：1.58%。
+   其餘 Boss、日期、隊伍傷害等沒有確認的資料不預設。
 
    用以下格式在 [] 中加入一個物件，並刪掉前面的 //：
 
@@ -88,6 +90,15 @@
    注意：每篇之間用英文逗號分隔。新文章可以放在最前面。
 ================================================================ */
 const RAID_RECORDS = [
+  {
+    date: "",                    // 尚未確認日期
+    boss: "上次單人突擊",        // 目前沒有確認 Boss 名稱
+    season: "",
+    teams: null,                 // 確認五隊傷害後再填 [A, B, C, D, E]
+    rank: "1.58%",              // 你回報的實際排名
+    notes: "",                  // 可以補上你對這期的心得
+    image: ""                   // 如："raid-images/last-raid.png"
+  }
 ];
 
 function el(name, cls, content) {
@@ -109,7 +120,7 @@ function renderRaid(){
     const item=el('article','record');
     item.append(el('div','date',r.date||''),el('h3',null,r.boss||'單人突擊'));
     if(r.season) item.append(el('span','pill',r.season));
-    if(r.rank) item.append(el('span','pill',r.rank));
+    if(r.rank) item.append(el('span','pill','排名：前 '+r.rank));
     const valid=Array.isArray(r.teams)&&r.teams.length===5&&r.teams.every(n=>Number.isFinite(Number(n))&&Number(n)>=0);
     if(valid){
       const total=r.teams.reduce((s,n)=>s+Number(n),0);
