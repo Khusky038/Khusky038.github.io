@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NIKKE 每日模擬室與超頻 25 階技能、爆裂手冊累積預測。">
+  <title>NIKKE｜技能材料累積計算機</title>
+  <style>
+    :root{--text:#f5f9ff;--muted:#c6d9f0;--line:rgba(202,227,255,.21);--ice:#8ce7ff;--surface:rgba(8,22,52,.85)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101d40;color:var(--text);font:15px/1.6 system-ui,-apple-system,"Microsoft JhengHei","Noto Sans TC",sans-serif}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:url("background.webp") center/cover no-repeat}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(4,15,40,.91),rgba(8,22,51,.7) 70%,rgba(23,17,69,.58))}
+    .wrap{max-width:1060px;margin:auto;padding:28px 22px 72px}.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    a{color:var(--ice)}.back{font-size:13px;color:var(--muted);text-decoration:none}h1{font-size:clamp(28px,4.3vw,42px);line-height:1.2;margin:35px 0 12px}.intro{color:#dce9fb;margin:0 0 26px}
+    .nav{display:flex;gap:10px;margin:25px 0 27px;flex-wrap:wrap}.nav a{text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:9px 16px;color:white;font-weight:700;font-size:13px}.nav .active{background:#e6f8ff;color:#102c53}
+    .panel{border-radius:21px;background:var(--surface);backdrop-filter:blur(18px);padding:24px 26px;border:1px solid var(--line);box-shadow:0 16px 50px rgba(0,0,0,.21);margin-bottom:17px}
+    .panel h2{font-size:19px;margin:0 0 17px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    label{display:block;font-size:13px;color:#dceafa;font-weight:700;margin-bottom:6px}
+    input[type=date],input[type=number],select{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(208,234,255,.32);border-radius:11px;padding:11px 12px;color:#fff;font:inherit;min-width:0}
+    input[type=date]{color-scheme:dark}select option{background:#12244a;color:#fff}input:focus,select:focus{outline:2px solid var(--ice);outline-offset:1px}
+    input[type=checkbox]{accent-color:#85e2ff;width:17px;height:17px;vertical-align:middle;margin-right:7px}.check{display:block;font-size:14px;color:#f0f6ff;margin-top:14px}
+    .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.six label{white-space:nowrap}
+    .hint{font-size:13px;color:var(--muted);margin:14px 0 0}
+    .warn{border:1px solid rgba(255,217,153,.42);background:rgba(89,55,17,.25);padding:12px 14px;border-radius:12px;font-size:13px;color:#ffe4b9;margin-top:15px}
+    .summary{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 15px}.chip{background:rgba(121,220,255,.11);border:1px solid var(--line);border-radius:12px;padding:12px 16px;flex:1;min-width:145px}.chip small{display:block;color:var(--muted)}.chip strong{font-size:23px}
+    .scroll{overflow-x:auto}.result{border-collapse:collapse;width:100%;min-width:760px}.result th,.result td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.result th:first-child,.result td:first-child{text-align:left}.result th{font-size:12px;color:#d3e7fa}.result tbody tr:hover{background:rgba(255,255,255,.06)}.result td:last-child{font-weight:800;color:#c0f1ff;font-size:17px}
+    .legend{font-size:12px;color:var(--muted);line-height:1.7}.footer{margin-top:23px;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:740px){.wrap{padding:21px 14px 45px}.panel{padding:21px 16px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:410px){.formgrid{grid-template-columns:1fr}.six{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="back" href="./">← 回到單突首頁</a><a class="back" href="../">↗ 數學個人網站</a></header>
+  <h1>🧮 技能材料累積計算機</h1>
+  <p class="intro">輸入目前庫存和目標日期，預測未來能存多少本。超頻固定以 25 階、每期領取一次計算。</p>
+  <nav class="nav"><a href="./">⚔️ 單人突擊</a><a href="skill-forecast.html" class="active">🧮 技能材料計算機</a></nav>
+
+  <section class="panel">
+    <h2>① 日期與條件</h2>
+    <div class="formgrid">
+      <div><label for="start">起始日期（台灣）</label><input id="start" type="date" value="2027-01-01"></div>
+      <div><label for="end">目標日期（台灣）</label><input id="end" type="date" value="2027-01-15"></div>
+      <div><label for="sync">同步器等級</label><input id="sync" type="number" min="1" max="9999" step="1" value="730"></div>
+    </div>
+    <label class="check"><input id="startClaimed" type="checkbox" checked>起始日期當日的每日 5-C 已領取</label>
+    <label class="check"><input id="cycleClaimed" type="checkbox" checked>起始日期所在的超頻週期已領完 25 階獎勵</label>
+    <p class="hint">以台灣時間的「日曆日期」計算，目標日預設會完成當日模擬室。超頻重置是隔週二台灣時間 04:00；如果你當天凌晨 04:00 前操作，要留意週期歸屬。</p>
+  </section>
+  <section class="panel">
+    <h2>② 目前材料庫存</h2>
+    <div class="six" id="inventory"></div>
+    <p class="hint">輸入只在此頁暫時使用；重新整理會重設，不會傳到 GitHub。</p>
+  </section>
+  <section class="panel">
+    <h2>③ 超頻 25 階基礎獎勵（可自行核對）</h2>
+    <p class="hint" style="margin:0 0 13px">下方預設值來自<strong>舊版參考表</strong>，不是已核實的 2027 年第 11 季數值。請以你遊戲內超頻 25 階預覽的「基礎獎勵」為準修改。同步器 300 / 500 加成由計算機另外加上，避免重複。</p>
+    <div class="six" id="base"></div>
+    <div class="warn">⚠ 若 25 階遊戲內數字已經包含同步器加成，請先扣除對應加成再輸入「基礎獎勵」，否則會重複計入。同步器 300 加成：135／100／45／68／50／23；500 再加：135／100／45／67／50／22。</div>
+  </section>
+  <section class="panel">
+    <h2>④ 其他收入與消耗（選填）</h2>
+    <div class="six" id="adjustment"></div>
+    <p class="hint">填「淨變動量」，正數代表活動或商店收入，負數代表期間消耗；預設全部為 0。未經確認的 FULL BURST DAY 不會自動加入。</p>
+  </section>
+  <section class="panel" aria-live="polite">
+    <h2>預測結果</h2>
+    <div class="summary"><div class="chip"><small>每日模擬室領取次數</small><strong id="days">—</strong></div><div class="chip"><small>超頻 25 階領取期數</small><strong id="cycles">—</strong></div><div class="chip"><small>同步器加成</small><strong id="tier">—</strong></div></div>
+    <div class="scroll"><table class="result"><thead><tr><th>材料</th><th>目前</th><th>每日 5-C</th><th>超頻基礎</th><th>同步器加成</th><th>其他淨變動</th><th>預計總數</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="messages" class="legend" style="margin-top:15px"></div>
+  </section>
+  <div class="footer">非官方粉絲工具 · 適用已通關每日模擬室 5-C 的情況 · 超頻以 Season 11 日期推算</div>
+</div>
+<script>
+const NAMES=['技能手冊 I','技能手冊 II','技能手冊 III','爆裂手冊 I','爆裂手冊 II','爆裂手冊 III'];
+const DAILY=[42,30,12,21,15,6];
+const OLD_BASE=[168,124,56,84,62,28]; // 歷史參考基礎值，並非已核實的第 11 季數值
+const BONUS_300=[135,100,45,68,50,23];
+const BONUS_500=[135,100,45,67,50,22];
+const RESET0='2026-12-15'; // Season 11，週期每 14 日、台灣 04:00 重置
+const SEASON_END='2027-03-09'; // 此日 04:00 起不再推算未確認的下一季超頻
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-US');
+function dayIndex(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return NaN; const [y,m,d]=s.split('-').map(Number); return Math.floor(Date.UTC(y,m-1,d)/86400000);}
+function createInputs(id,prefix,defaultValues,min){
+ const host=$(id); NAMES.forEach((name,i)=>{
+  const wrap=document.createElement('div'),label=document.createElement('label'),inp=document.createElement('input');
+  inp.id=`${prefix}${i}`;label.htmlFor=inp.id;label.textContent=name;
+  inp.type='number'; inp.step='1';inp.value=defaultValues[i];
+  if(min!==null)inp.min=String(min);
+  wrap.append(label,inp);host.append(wrap);
+  inp.addEventListener('input',calculate);
+ });
+}
+function val(prefix,i){const raw=$(`${prefix}${i}`).value;const n=Number(raw);return raw.trim()===''?0:Math.round(Number.isFinite(n)?n:0);}
+function dateTaiwan(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+function cycleIndex(d){return Math.floor((d-dayIndex(RESET0))/14);}
+function seasonCycles(start,end,startCycleClaimed){
+ const first=dayIndex(RESET0), stop=dayIndex(SEASON_END);
+ const startIdx=Math.max(0,cycleIndex(Math.max(start,first)));
+ const result=[];
+ for(let i=startIdx;i<6;i++){
+   const reset=first+i*14;
+   if(reset> end || reset>=stop) break;
+   if(i===cycleIndex(start)&&start>=first&&startCycleClaimed)continue;
+   result.push(i);
+ }
+ return result.length;
+}
+function calculate(){
+ const s=dayIndex($('start').value),e=dayIndex($('end').value), sync=Number($('sync').value);
+ const valid=Number.isFinite(s)&&Number.isFinite(e)&&e>=s&&Number.isFinite(sync)&&sync>=1;
+ $('rows').replaceChildren();
+ if(!valid){$('days').textContent='—';$('cycles').textContent='—';$('tier').textContent='—';$('messages').textContent='請輸入有效日期（目標日不得早於起始日）與同步器等級。';return;}
+ const days=e-s+($('startClaimed').checked?0:1);
+ const cycles=seasonCycles(s,e,$('cycleClaimed').checked);
+ const bonus=sync>=500?BONUS_300.map((n,i)=>n+BONUS_500[i]):sync>=300?BONUS_300:[0,0,0,0,0,0];
+ $('days').textContent=fmt(days);$('cycles').textContent=fmt(cycles);$('tier').textContent=sync>=500?'300 + 500':sync>=300?'300':'無';
+ for(let i=0;i<6;i++){
+  const now=Math.max(0,val('now',i)),daily=DAILY[i]*days,base=Math.max(0,val('base',i))*cycles,boost=bonus[i]*cycles,extra=val('extra',i);
+  const total=now+daily+base+boost+extra;
+  const row=document.createElement('tr');
+  [NAMES[i],fmt(now),fmt(daily),fmt(base),fmt(boost),(extra>0?'+':'')+fmt(extra),fmt(total)].forEach(t=>{const c=document.createElement('td');c.textContent=t;row.append(c)});
+  if(total<0){row.lastElementChild.style.color='#ffc0c0';row.title='計畫消耗超過預計存量'}
+  $('rows').append(row);
+ }
+ let msg='每日獎勵使用完整 5-C：42／30／12 技能手冊與 21／15／6 爆裂手冊。超頻基礎採你填寫的數字，加成依同步器門檻。';
+ if(s<dayIndex(RESET0)||e>=dayIndex(SEASON_END)) msg+=' ⚠ 超頻只計入 2026/12/15 至 2027/03/08 的 Season 11，其他日期未核實的超頻週期不會自動推算。';
+ msg+=' 結果假設期間每天完整領取 5-C、每期超頻均能完成 25 階且同步器級距不變；各種活動獎勵只透過「其他淨變動」加入。';
+ $('messages').textContent=msg;
+}
+createInputs('inventory','now',[0,0,0,0,0,0],0);
+createInputs('base','base',OLD_BASE,0);
+createInputs('adjustment','extra',[0,0,0,0,0,0],null);
+const today=dateTaiwan();$('start').value=today;
+const future=new Date((dayIndex(today)+14)*86400000);$('end').value=future.toISOString().slice(0,10);
+['start','end','sync','startClaimed','cycleClaimed'].forEach(id=>$(id).addEventListener('change',calculate));
+$('sync').addEventListener('input',calculate);
+calculate();
+</script>
+</body>
+</html>
